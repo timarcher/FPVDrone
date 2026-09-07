@@ -93,7 +93,7 @@ Evaluate each category below. Mark: ✅ Good / ⚠️ Review / ❌ Issue.
 - `FS_VIBE_ENABLE` = 1
 - `FS_DR_ENABLE` ≥ 1
 - `FENCE_ENABLE` = 1, `FENCE_TYPE` ≠ 0, `FENCE_ACTION` ≠ 0
-- `ARMING_CHECK` = 1
+- `ARMING_SKIPCHK` = 0  (4.7: bitmask of checks to SKIP; 0 = perform all)
 
 #### 5C — PID and attitude tuning
 - `ATC_ANG_RLL_P`, `ATC_ANG_PIT_P`, `ATC_ANG_YAW_P`: flag if > 25 (high but may be valid post-AutoTune)
@@ -103,8 +103,8 @@ Evaluate each category below. Mark: ✅ Good / ⚠️ Review / ❌ Issue.
 - **`FLTMODE*` check**: if any flight mode is set to 15 (AutoTune) and autotune is complete,
   flag it — AutoTune should be removed from everyday switch positions
 - `QUIK_ENABLE` = 0 for everyday flying
-- `PSC_ACCZ_P` should equal `MOT_THST_HOVER` (final learned value)
-- `PSC_ACCZ_I` should equal 2 × `MOT_THST_HOVER`
+- `PSC_D_ACC_P` should equal 0.1 × `MOT_THST_HOVER` (final learned value)
+- `PSC_D_ACC_I` should equal 0.2 × `MOT_THST_HOVER`
   - If they differ significantly from MOT_THST_HOVER, suggest updating (they were calculated
     at an earlier hover estimate and should be refreshed to the final value)
 
@@ -143,7 +143,7 @@ Evaluate each category below. Mark: ✅ Good / ⚠️ Review / ❌ Issue.
 - `DISARM_DELAY` ≥ 2 seconds
 - `TKOFF_RPM_MIN` > 0 (dead motor detection)
 - `GPS_NAVFILTER` = 8 (Airborne 4G for FPV)
-- `RTL_ALT` > 0
+- `RTL_ALT_M` > 0
 - `GPS1_RATE_MS` ≥ 200 (≤ 5Hz; per ArduPilot docs 5Hz is recommended max for EKF)
 
 #### 5H — Serial/hardware consistency
@@ -172,15 +172,15 @@ When the last uploaded file is ≤ 44 and files 45–66 exist, evaluate each fil
 - **Critical warning**: Files 50–56 deliberately reset `ATC_ANG_RLL_P`, `ATC_ANG_PIT_P`,
   `ATC_ANG_YAW_P` to 4.5 (default) for the chirp injection process. Uploading without
   understanding the process will OVERWRITE autotune results.
-- File 57 template contains a bug: `PSC_ACCZ_I=1` should be 2×`MOT_THST_HOVER`
+- File 57 template contains a bug: `PSC_D_ACC_I=0.1` should be 0.2×`MOT_THST_HOVER`
 - Recommend skipping unless doing advanced frequency response analysis
 
 **File 60 (position controller):**
-- `ANGLE_MAX`: Template has 3000 (too restrictive). Conservative pilot: 4000 (40°). Aggressive: 4500 (45°). Match pilot skill.
+- `ATC_ANGLE_MAX`: Template has 30 (too restrictive). Conservative pilot: 40 (40°). Aggressive: 45 (45°). Match pilot skill.
 - `LOIT_BRK_DELAY`: Template sets 0.5; if file 16 set it to 0.1 (more responsive), KEEP 0.1 by omitting or overriding
 - `WP_NAVALT_MIN,2`: Add for mission safety (prevents horizontal nav below 2m)
-- Conservative pilot profile: reduce WPNAV_SPEED, PILOT_ACCEL_Z, PILOT_SPEED_DN vs AMC defaults
-- Check for duplicates vs file 16: LOIT_BRK_DELAY, LOIT_BRK_JERK, WPNAV_SPEED_UP/DN already set in f16
+- Conservative pilot profile: reduce WP_SPD, PILOT_ACC_Z, PILOT_SPD_DN vs AMC defaults
+- Check for duplicates vs file 16: LOIT_BRK_DELAY, LOIT_BRK_JRK_M, WP_SPD_UP/DN already set in f16
 
 **File 61 (guided operation):** Upload as-is.
 
@@ -212,11 +212,11 @@ When the last uploaded file is ≤ 44 and files 45–66 exist, evaluate each fil
 - `FLTMODE4,3` — restore from AutoTune (15) to Auto or other useful mode
 - `SERIAL7_PROTOCOL,-1` — if no UART ESC telemetry cable and using bidirectional DShot
 - `QUIK_ENABLE,0` — already required, verify it's there
-- `RTL_ALT,500` — 5m RTL altitude (default 1500=15m is excessive for near-pilot FPV)
-- `RTL_CLIMB_MIN,100` — rise 1m before horizontal RTL (obstacle clearance)
+- `RTL_ALT_M,5` — 5m RTL altitude (default 15 = 15m is excessive for near-pilot FPV)
+- `RTL_CLIMB_MIN_M,1` — rise 1m before horizontal RTL (obstacle clearance)
 - `PILOT_Y_RATE,45` — if default 202.5 is too fast; conservative pilot: use 45 deg/s
 - **Before adding any param to file 66: check if already set earlier in the sequence with the same value. Only include genuine changes.**
-- PSC_ACCZ_P/I: only update if diff > 5% from current value (stale early-estimate vs final hover)
+- PSC_D_ACC_P/I: only update if diff > 5% from current value (stale early-estimate vs final hover)
 
 ---
 
@@ -265,18 +265,18 @@ If yes:
 
 | Parameter | Value | Source |
 |---|---|---|
-| `MOT_THST_HOVER` | 0.144385 | Learned |
-| `PSC_ACCZ_P` | 0.14438 | = MOT_THST_HOVER |
-| `PSC_ACCZ_I` | 0.28877 | = 2 × MOT_THST_HOVER |
+| `MOT_THST_HOVER` | 0.175986 | Learned (re-learned on 4.7) |
+| `PSC_D_ACC_P` | 0.017599 | = 0.1 × MOT_THST_HOVER |
+| `PSC_D_ACC_I` | 0.035197 | = 0.2 × MOT_THST_HOVER |
 | `INS_HNTCH_FREQ` | 141.4 Hz | Notch web tool |
 | `INS_HNTCH_BW` | 35 Hz | ~FREQ/4 |
 | `COMPASS_ORIENT` | 6 (Yaw270) | MagFit result |
 | `FLOW_FXSCALER` | -36 | Calibrated |
 | `FLOW_FYSCALER` | -118 | Calibrated |
-| `ANGLE_MAX` | 4000 | Conservative pilot (40°) |
+| `ATC_ANGLE_MAX` | 40 | Conservative pilot (40°) |
 | `PILOT_Y_RATE` | 45 | Conservative yaw rate |
-| `RTL_ALT` | 500 | 5m for near-pilot FPV |
-| `RTL_CLIMB_MIN` | 100 | Rise 1m before horizontal RTL |
+| `RTL_ALT_M` | 5 | 5m for near-pilot FPV |
+| `RTL_CLIMB_MIN_M` | 1 | Rise 1m before horizontal RTL |
 | `MOT_THST_EXPO` | 0.50 | Ducted props |
 | `AUTOTUNE_AGGR` | 0.1 | Max aggressiveness |
 | `GPS1_RATE_MS` | 200 | 5Hz (ArduPilot recommended max) |
@@ -285,7 +285,7 @@ If yes:
 
 | Parameter | Recommended | Notes |
 |---|---|---|
-| `ANGLE_MAX` | 4000–4500 | 3000 too restrictive; match pilot skill (this pilot: 4000) |
+| `ATC_ANGLE_MAX` | 40–45 | 30 too restrictive; match pilot skill (this pilot: 40) |
 | `MOT_THST_EXPO` | 0.45–0.55 | Lower for ducted props; 0.65 is too high |
 | `MOT_SPIN_ARM` | 0.02–0.04 | Just barely spins |
 | `MOT_SPIN_MIN` | 0.05–0.08 | Above arm, below flight |
@@ -326,7 +326,7 @@ If yes:
 7. **File 09 may set wrong DShot type** — component editor may output DShot1200 (7) when
    hardware is DShot600 (6). Verify `MOT_PWM_TYPE` matches the actual ESC protocol.
 
-8. **PSC_ACCZ_P/I go stale** — calculated in file 24 at initial hover estimate; need
+8. **PSC_D_ACC_P/I go stale** — calculated in file 24 at initial hover estimate; need
    updating to the final `MOT_THST_HOVER` value in file 66.
 
 9. **GPS 5Hz (200ms) is the recommended max** per ArduPilot docs. Do not recommend 10Hz.
@@ -334,26 +334,26 @@ If yes:
 10. **Compass ORIENT can change from initial calibration to MagFit result** — this is normal
     and MagFit's value is more accurate. Verify heading post-MagFit against known compass direction.
 
-11. **Conservative pilot profile for this drone**: ANGLE_MAX=4000, PILOT_Y_RATE=45 deg/s,
-    WPNAV_SPEED≤500, PILOT_SPEED_DN≤150. When proposing params, default to gentle values
+11. **Conservative pilot profile for this drone**: ATC_ANGLE_MAX=40, PILOT_Y_RATE=45 deg/s,
+    WP_SPD≤5, PILOT_SPD_DN≤1.5. When proposing params, default to gentle values
     and prioritize stability and reaction time over responsiveness.
 
 12. **No unnecessary duplicate params across files**: Before adding a param to any file, check
     if already set in an earlier file with the same value. Only include a param when its value
     is genuinely changing from what was set earlier. Key anchors: FLOW_TYPE/POS in file 15;
-    LOIT/WPNAV in file 16. Intentional overrides (value changes) are always OK.
+    LOIT/WP in file 16. Intentional overrides (value changes) are always OK.
 
 13. **EK3_SRC2_VELXY=5 for optical flow** (not 2): The correct source value for OpticalFlow
     horizontal velocity in ArduCopter 4.6.3 is 5, not 2. EK3_SRC2_POSXY must be 0 (None)
     because optical flow cannot provide absolute position.
 
-14. **PSC_ACCZ_P/I must use actual MOT_THST_HOVER, not generic forum values**: xfacta and
-    others often recommend PSC_ACCZ_P=0.3, I=0.6. These apply to ~30% hover throttle vehicles.
-    Formula: P = MOT_THST_HOVER, I = 2 × MOT_THST_HOVER. For this drone (14.4% hover):
-    P=0.144, I=0.289. Never apply generic xfacta values without checking actual hover throttle.
+14. **PSC_D_ACC_P/I must use actual MOT_THST_HOVER, not generic forum values**: xfacta and
+    others often recommend PSC_D_ACC_P=0.03, I=0.06 (4.7 units). These apply to ~30% hover throttle vehicles.
+    Formula: P = 0.1 × MOT_THST_HOVER, I = 0.2 × MOT_THST_HOVER. For this drone (17.6% hover):
+    P=0.0176, I=0.0352. Never apply generic xfacta values without checking actual hover throttle.
 
-15. **PILOT_Y_RATE formula (0.005×ATC_ACCEL_Y_MAX) breaks for AutoTuned vehicles**: On a
-    heavily-tuned small quad, ATC_ACCEL_Y_MAX=387011 centideg/s² gives PILOT_Y_RATE=1935 deg/s
+15. **PILOT_Y_RATE formula (0.5×ATC_ACC_Y_MAX) breaks for AutoTuned vehicles**: On a
+    heavily-tuned small quad, ATC_ACC_Y_MAX=3870.11 deg/s² gives PILOT_Y_RATE=1935 deg/s
     (nonsensical). Use a fixed conservative value (45 deg/s for this pilot) instead of the formula.
 
 16. **SysID skip files and other dangerous template files should be comment-only**: Replace

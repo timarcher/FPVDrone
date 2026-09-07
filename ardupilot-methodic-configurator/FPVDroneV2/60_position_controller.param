@@ -1,8 +1,8 @@
-ANGLE_MAX,4000  # Maximum lean angle in all flight modes. Value in centidegrees.
+ATC_ANGLE_MAX,40  # Maximum lean angle in all flight modes. Value in degrees.
 LOG_BITMASK,145150  # Add Navigation logging
-LOIT_ACC_MAX,500  # Loiter correction accel (file 16=420; AMC standard 500)
-LOIT_BRK_ACCEL,250  # Loiter braking accel (file 16=225; moderate)
-WPNAV_ACCEL,125  # Mission horizontal accel (file 16=125; 2 m/s/s)
-WPNAV_SPEED,450  # Mission speed (file 16=450; 5 m/s)
-WPNAV_SPEED_DN,100  # Mission descent speed (file 16=100; 1.5 m/s)
-WPNAV_SPEED_UP,150  # Mission climb speed (file 16=150; 2 m/s)
+LOIT_ACC_MAX_M,5  # Loiter correction accel (also set in file 16)
+LOIT_BRK_ACC_M,2.5  # Loiter braking accel (also set in file 16)
+WP_ACC,1.25  # Mission horizontal accel (also set in file 16)
+WP_SPD,4.5  # Mission speed (also set in file 16)
+WP_SPD_DN,1  # Mission descent speed (also set in file 16)
+WP_SPD_UP,1.5  # Mission climb speed (also set in file 16)

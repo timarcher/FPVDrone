@@ -1,5 +1,9 @@
-COMPASS_OFS_X,279.429504  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
-COMPASS_OFS_Y,30.231573  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_DIA_X,1.00479  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_DIA_Y,1.008205  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_ODI_X,-0.008026  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_ODI_Y,0.000761  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_OFS_X,21.835468  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_OFS_Y,137.121109  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
 INS_ACC1_CALTEMP,41.5
 INS_ACC2_CALTEMP,44.112
 INS_ACC2OFFS_X,-0.060999
@@ -14,11 +18,11 @@ INS_ACCOFFS_Z,0.14836
 INS_ACCSCAL_X,0.993521
 INS_ACCSCAL_Y,0.994283
 INS_ACCSCAL_Z,0.988497
-INS_GYR1_CALTEMP,21.9375
-INS_GYR2_CALTEMP,23.317001
-INS_GYR2OFFS_X,0.003745
-INS_GYR2OFFS_Y,0.002882
-INS_GYR2OFFS_Z,-0.001831
-INS_GYROFFS_X,0.000936
-INS_GYROFFS_Y,-0.003908
-INS_GYROFFS_Z,0.001771
+INS_GYR1_CALTEMP,22.8125
+INS_GYR2_CALTEMP,24.218
+INS_GYR2OFFS_X,0.00254
+INS_GYR2OFFS_Y,0.002778
+INS_GYR2OFFS_Z,-0.000529
+INS_GYROFFS_X,-0.000117
+INS_GYROFFS_Y,-0.004494
+INS_GYROFFS_Z,0.001431

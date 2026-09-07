@@ -1,6 +1,8 @@
 This page contains a consolidated list of the all of the configuration done in ArduPilot throughout the videos. 
 Use this to easily setup a new flight controllers.
 
+> **Running ArduPilot 4.7 or later?** Many parameters on this page were renamed in 4.6 → 4.7, and most of those renames also changed units. See [ArduPilot 4.6 → 4.7 Parameter Migration](ArduPilot-4.6-to-4.7-Parameter-Migration.md) for the full mapping and conversion factors.
+
 
 # Initial Setup
 Read the [MicoAir Getting Started Guide for ArduPilot](https://micoair.com/docs/getting-started-guide-for-ardupilot/).
@@ -173,11 +175,11 @@ I have adjusted these parameters to be about half the default value to make my d
 
 |Parameter Name|Value|Description|
 |---|---|---|
-|WPNAV_SPEED|450|Defines the speed in cm/s which the aircraft will attempt to maintain horizontally during a WP mission.|
-|WPNAV_SPEED_UP|150|Defines the speed in cm/s which the aircraft will attempt to maintain while climbing during a WP mission.|
-|WPNAV_SPEED_DN|100|Defines the speed in cm/s which the aircraft will attempt to maintain while descending during a WP mission.|
-|WPNAV_ACCEL|125|Defines the horizontal acceleration in cm/s/s used during missions.|
-|WPNAV_ACCEL_Z|75|Defines the vertical acceleration in cm/s/s used during missions.|
+|WP_SPD|4.5|Defines the speed in m/s which the aircraft will attempt to maintain horizontally during a WP mission.|
+|WP_SPD_UP|1.5|Defines the speed in m/s which the aircraft will attempt to maintain while climbing during a WP mission.|
+|WP_SPD_DN|1|Defines the speed in m/s which the aircraft will attempt to maintain while descending during a WP mission.|
+|WP_ACC|1.25|Defines the horizontal acceleration in m/s/s used during missions.|
+|WP_ACC_Z|0.75|Defines the vertical acceleration in m/s/s used during missions.|
 
 ## Parameters - Board Boot Delay
 |Parameter Name|Value|Description|
@@ -194,9 +196,9 @@ I have adjusted these parameters to be about half the default value to make my d
 |FLOW_TYPE|5|Enable optical flow camera.|
 |RNGFND1_TYPE|10|Type of connected rangefinder. Reboot flight controller after setting this for rest of the params to show.|
 |RNGFND1_ORIENT|25||
-|RNGFND1_MIN_CM|2|Minimum distance in centimeters that rangefinder can reliably read.|
-|RNGFND1_MAX_CM|600|Maximum distance in centimeters that rangefinder can reliably read.|
-|RNGFND1_GNDCLEAR|5|Optional - This parameter sets the expected range measurement(in cm) that the range finder should return when the vehicle is on the ground.|
+|RNGFND1_MIN|0.02|Minimum distance in meters that rangefinder can reliably read.|
+|RNGFND1_MAX|6|Maximum distance in meters that rangefinder can reliably read.|
+|RNGFND1_GNDCLR|0.05|Optional - This parameter sets the expected range measurement(in m) that the range finder should return when the vehicle is on the ground.|
 
 
 ## Parameters - Indoor Flight

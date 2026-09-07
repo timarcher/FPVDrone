@@ -17,31 +17,33 @@ AHRS_GPS_MINSATS,6
 AHRS_GPS_USE,1
 AHRS_OPTIONS,0
 AHRS_ORIENTATION,0  # Point forward in the direction of travel
+AHRS_ORIGIN_ALT,0
+AHRS_ORIGIN_LAT,0
+AHRS_ORIGIN_LON,0
 AHRS_RP_P,0.2
 AHRS_TRIM_X,-0.026791
 AHRS_TRIM_Y,-0.01597
 AHRS_TRIM_Z,0
 AHRS_WIND_MAX,0
 AHRS_YAW_P,0.2
-AIS_TYPE,0
-ANGLE_MAX,3000
 ARMING_ACCTHRESH,0.75
-ARMING_CHECK,1  # Normal state for everyday use
 ARMING_CRSDP_IGN,0
 ARMING_MAGTHRESH,100
 ARMING_MIS_ITEMS,0
 ARMING_NEED_LOC,0
 ARMING_OPTIONS,0
 ARMING_RUDDER,2  # Allow arm or disarm by rudder input.
+ARMING_SKIPCHK,0  # Normal state for everyday use
 ARSPD_ENABLE,0
-ATC_ACCEL_P_MAX,338304.5  # Derived from vehicle component editor propeller size
-ATC_ACCEL_R_MAX,495016.8125  # Derived from vehicle component editor propeller size
-ATC_ACCEL_Y_MAX,77811.109375  # Derived from vehicle component editor propeller size
+ATC_ACC_P_MAX,3383.044922  # Derived from vehicle component editor propeller size
+ATC_ACC_R_MAX,4950.167969  # Derived from vehicle component editor propeller size
+ATC_ACC_Y_MAX,778.111084  # Derived from vehicle component editor propeller size
 ATC_ANG_LIM_TC,1
 ATC_ANG_PIT_P,29.173761  # higher value mean a tighter tune
 ATC_ANG_RLL_P,32.068527  # higher value mean a tighter tune
 ATC_ANG_YAW_P,15.576117  # higher value mean a tighter tune
 ATC_ANGLE_BOOST,1
+ATC_ANGLE_MAX,40  # Maximum lean angle in all flight modes. Value in degrees.
 ATC_INPUT_TC,0.2  # Attitude control input time constant. Low numbers lead to sharper response, higher numbers to softer response. 0.5:Very Soft,0.2:Soft,0.15:Medium,0.1:Crisp,0.05:Very Crisp
 ATC_LAND_P_MULT,1
 ATC_LAND_R_MULT,1
@@ -88,8 +90,8 @@ ATC_RAT_YAW_SMAX,0
 ATC_RATE_FF_ENAB,1  # Restore value now that system identification is done
 ATC_RATE_P_MAX,0
 ATC_RATE_R_MAX,0
+ATC_RATE_WPY_MAX,60
 ATC_RATE_Y_MAX,0
-ATC_SLEW_YAW,6000
 ATC_THR_G_BOOST,0
 ATC_THR_MIX_MAN,0.5  # Because ALTHOLD flight mode was used for more than 30 seconds to correctly learn the MOT_THST_HOVER value
 ATC_THR_MIX_MAX,0.9  # Maximize attitude control authority at high throttle
@@ -97,11 +99,11 @@ ATC_THR_MIX_MIN,0.1
 AUTO_OPTIONS,0
 AUTOTUNE_AGGR,0.1  # Autotune Aggressiveness. .1=agressive, .075=medium, .05=weak. Default is .1
 AUTOTUNE_AXES,3  # Autotune roll and pitch axis
+AUTOTUNE_GMBK,0.25
 AUTOTUNE_MIN_D,0.0005  # Using default
 AVD_ENABLE,0
 AVOID_ACCEL_MAX,3
 AVOID_ALT_MIN,0
-AVOID_ANGLE_MAX,1000
 AVOID_BACKUP_DZ,0.1
 AVOID_BACKUP_SPD,0.75
 AVOID_BACKZ_SPD,0.75
@@ -128,17 +130,17 @@ BARO3_WCF_ENABLE,0
 BATT_AMP_OFFSET,0
 BATT_AMP_PERVLT,40.200001  # Number of amps that a 1V reading on the current sensor corresponds to. From MicoAir743v2 docs.
 BATT_ARM_MAH,0
-BATT_ARM_VOLT,22.0002  # Only arm above this voltage, to avoid taking off with insufficient battery capacity
-BATT_CAPACITY,1600  # Total battery capacity specified in the component editor
+BATT_ARM_VOLT,23.4  # Only arm above this voltage, to avoid taking off with insufficient battery capacity
+BATT_CAPACITY,1300  # Total battery capacity specified in the component editor
 BATT_CRT_MAH,0  # Battery capacity at which the critical battery failsafe is triggered. Set to 0 to disable battery remaining failsafe.
-BATT_CRT_VOLT,20.4  # Critical failsafe voltage x nr. of cells
+BATT_CRT_VOLT,21.299999  # Critical failsafe voltage x nr. of cells
 BATT_CURR_PIN,11  # Based on MicoAir docs
 BATT_FS_CRT_ACT,1  # Land ASAP
 BATT_FS_LOW_ACT,2  # Return and land at home or rally point
 BATT_FS_VOLTSRC,0  # Let the firmware handle the nasty business of variable and battery dependent internal resistance
 BATT_LOW_MAH,0  # Battery capacity at which the low battery failsafe is triggered. Set to 0 to disable battery remaining failsafe.
 BATT_LOW_TIMER,10
-BATT_LOW_VOLT,21.6  # Low failsafe voltage x nr. of cells
+BATT_LOW_VOLT,22.200001  # Low failsafe voltage x nr. of cells
 BATT_MONITOR,4  # Selected in component editor window
 BATT_OPTIONS,0
 BATT_SERIAL_NUM,-1
@@ -153,8 +155,8 @@ BATT6_MONITOR,0
 BATT7_MONITOR,0
 BATT8_MONITOR,0
 BATT9_MONITOR,0
-BCN_TYPE,0
 BRD_BOOT_DELAY,3000  # This adds a delay in milliseconds to boot to ensure peripherals initialise fully. Value in milliseconds.
+BRD_IDLE_STATS,0
 BRD_OPTIONS,1
 BRD_RTC_TYPES,1
 BRD_RTC_TZ_MIN,0  # UTC Time Zone. Adds offset in +- minutes from UTC to calculate local time.
@@ -168,26 +170,23 @@ BRD_SERIAL_NUM,0
 BTN_ENABLE,0
 CAM_AUTO_ONLY,0
 CAM_MAX_ROLL,0
-CAM_RC_TYPE,0
 CAM1_TYPE,0
 CAM2_TYPE,0
 CHUTE_ENABLED,0
 CIRCLE_OPTIONS,1
-CIRCLE_RADIUS,1000
+CIRCLE_RADIUS_M,10
 CIRCLE_RATE,20
 COMPASS_AUTO_ROT,2
 COMPASS_AUTODEC,1
 COMPASS_CAL_FIT,16
-COMPASS_DEC,0
+COMPASS_DEC,-0.0621
 COMPASS_DEV_ID3,0
 COMPASS_DEV_ID4,0
 COMPASS_DEV_ID5,0
 COMPASS_DEV_ID6,0
 COMPASS_DEV_ID7,0
 COMPASS_DEV_ID8,0
-COMPASS_DIA_X,1  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
-COMPASS_DIA_Y,1  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
-COMPASS_DIA_Z,1  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_DIA_Z,1.009811  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
 COMPASS_DIA2_X,1  # Copied from the connected flight controller
 COMPASS_DIA2_Y,1  # Copied from the connected flight controller
 COMPASS_DIA2_Z,1  # Copied from the connected flight controller
@@ -211,9 +210,7 @@ COMPASS_MOT3_X,0  # Copied from the connected flight controller
 COMPASS_MOT3_Y,0  # Copied from the connected flight controller
 COMPASS_MOT3_Z,0  # Copied from the connected flight controller
 COMPASS_MOTCT,0  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
-COMPASS_ODI_X,0  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
-COMPASS_ODI_Y,0  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
-COMPASS_ODI_Z,0  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_ODI_Z,-0.015384  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
 COMPASS_ODI2_X,0  # Copied from the connected flight controller
 COMPASS_ODI2_Y,0  # Copied from the connected flight controller
 COMPASS_ODI2_Z,0  # Copied from the connected flight controller
@@ -221,7 +218,7 @@ COMPASS_ODI3_X,0  # Copied from the connected flight controller
 COMPASS_ODI3_Y,0  # Copied from the connected flight controller
 COMPASS_ODI3_Z,0  # Copied from the connected flight controller
 COMPASS_OFFS_MAX,1800
-COMPASS_OFS_Z,-10.140164  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_OFS_Z,11.962261  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
 COMPASS_OFS2_X,0  # Copied from the connected flight controller
 COMPASS_OFS2_Y,0  # Copied from the connected flight controller
 COMPASS_OFS2_Z,0  # Copied from the connected flight controller
@@ -229,14 +226,14 @@ COMPASS_OFS3_X,0  # Copied from the connected flight controller
 COMPASS_OFS3_Y,0  # Copied from the connected flight controller
 COMPASS_OFS3_Z,0  # Copied from the connected flight controller
 COMPASS_OPTIONS,0
-COMPASS_ORIENT,2  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_ORIENT,6  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
 COMPASS_ORIENT2,0  # Copied from the connected flight controller
 COMPASS_ORIENT3,0  # Copied from the connected flight controller
 COMPASS_PMOT_EN,0
 COMPASS_PRIO1_ID,855305
 COMPASS_PRIO2_ID,855297
 COMPASS_PRIO3_ID,0
-COMPASS_SCALE,1.024439  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
+COMPASS_SCALE,1.023487  # Valued provided by the MAGFit tool https://firmware.ardupilot.org/Tools/WebTools/MAGFit/
 COMPASS_SCALE2,0  # Copied from the connected flight controller
 COMPASS_SCALE3,0  # Copied from the connected flight controller
 COMPASS_USE,1  # Use the external herelink compass.
@@ -245,7 +242,6 @@ COMPASS_USE3,1
 CUST_ROT_ENABLE,0
 DEV_OPTIONS,0
 DISARM_DELAY,4  # Lowered for quicker landing detection. On this small drone it bounces around after landing.
-EAHRS_TYPE,0
 EFI_TYPE,0
 EK3_ABIAS_P_NSE,0.02
 EK3_ACC_BIAS_LIM,1
@@ -268,6 +264,7 @@ EK3_ERR_THRESH,0.2
 EK3_FLOW_DELAY,10  # Measurement latency compensation in ms (default 10)
 EK3_FLOW_I_GATE,300
 EK3_FLOW_M_NSE,0.25
+EK3_FLOW_MAX,2.5
 EK3_FLOW_USE,1
 EK3_GBIAS_P_NSE,0.001
 EK3_GLITCH_RAD,25
@@ -290,7 +287,6 @@ EK3_MAG_M_NSE,0.05
 EK3_MAG_MASK,0
 EK3_MAGB_P_NSE,0.0001
 EK3_MAGE_P_NSE,0.001
-EK3_MAX_FLOW,2.5
 EK3_NOAID_M_NSE,10
 EK3_OGN_HGT_MASK,0
 EK3_OGNM_TEST_SF,2
@@ -302,7 +298,7 @@ EK3_RNG_I_GATE,500
 EK3_RNG_M_NSE,0.5
 EK3_RNG_USE_HGT,-1
 EK3_RNG_USE_SPD,2
-EK3_SRC_OPTIONS,1
+EK3_SRC_OPTIONS,0
 EK3_SRC1_POSXY,3
 EK3_SRC1_POSZ,1
 EK3_SRC1_VELXY,3
@@ -334,10 +330,14 @@ ESC_CALIBRATION,0
 ESC_TLM_MAV_OFS,0
 FENCE_ACTION,4  # 4 = Brake or Land. Set to 0 for report only.
 FENCE_ALT_MAX,30  # Maximum altitude allowed before geofence triggers. Value is in meters. I set to 30 when initially testing drone.
+FENCE_ALT_MAX_TP,1
 FENCE_ALT_MIN,-10  # Minimum altitude allowed before geofence triggers. Value is in meters.
+FENCE_ALT_MIN_TP,1
 FENCE_AUTOENABLE,0  # Auto-enable of fences. Set to Disabled.
 FENCE_ENABLE,1  # Allows you to enable (1) or disable (0) the fence functionality.
 FENCE_MARGIN,3  # Distance that autopilot's should maintain from the fence to avoid a breach. Value is in meters.
+FENCE_MARGIN_XY,0
+FENCE_NTF_FREQ,1
 FENCE_OPTIONS,0
 FENCE_RADIUS,100  # Circle fence radius which when breached will cause an RTL. Value is in meters.
 FENCE_TOTAL,0
@@ -363,6 +363,7 @@ FLIGHT_OPTIONS,0
 FLOW_ADDR,0
 FLOW_FXSCALER,-36  # X-axis scale correction (calibrated; template default=0)
 FLOW_FYSCALER,-118  # Y-axis scale correction (calibrated; template default=0)
+FLOW_OPTIONS,0
 FLOW_ORIENT_YAW,0
 FLOW_POS_X,0
 FLOW_POS_Y,0
@@ -397,8 +398,9 @@ FS_OPTIONS,16
 FS_THR_ENABLE,1  # The throttle failsafe allows you to configure a software failsafe activated by a setting on the throttle input channel. Set to Enabled, always RTL. If the GPS position is not usable, the copter will change to Land Mode instead.
 FS_THR_VALUE,975  # The PWM level in microseconds on channel 3 below which throttle failsafe triggers. FS_THR_VALUE must be at least 10 steps lower than RC3_MIN, which is 982.
 FS_VIBE_ENABLE,1
+FSTRATE_DIV,1
+FSTRATE_ENABLE,0
 GCS_PID_MASK,0
-GEN_TYPE,0
 GND_EFFECT_COMP,1
 GPS_AUTO_CONFIG,1  # Default
 GPS_AUTO_SWITCH,1  # 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary. 2: Blend
@@ -435,6 +437,7 @@ INS_GYR_CAL,1
 INS_GYRO_FILTER,101  # Derived from vehicle component editor propeller size
 INS_GYRO_RATE,2  # Gyro rate for IMUs with fast sampling enabled. The gyro rate is the sample rate at which the IMU filters operate and needs to be at least double the maximum filter frequency. The CubeOrange can do 4KHz here.
 INS_HNTC2_ENABLE,0
+INS_HNTC3_ENABLE,0
 INS_HNTCH_ATT,40  # Determined using notch filter web tool.
 INS_HNTCH_BW,35  # Determined using notch filter web tool. Value is INS_HNTCH_FREQ/6. Higher bandwidth values can be a bit too wide for when we have selected “multi source” which means one notch per motor. The notch filter can quickly get a bit out of control and introduce lag if the bandwidth is too wide.
 INS_HNTCH_ENABLE,1  # Use the first notch filter to filter the noise created by the motors/propellers.
@@ -463,50 +466,92 @@ INS_TCAL2_ENABLE,0  # Activates the temperature calibration for IMU 2 at the nex
 INS_TRIM_OPTION,1
 INS_USE,1
 INS_USE2,1
-LAND_ALT_LOW,1000  # Altitude during Landing at which vehicle slows to LAND_SPEED. Value is centimeters.
+LAND_ALT_LOW_M,10  # Altitude during Landing at which vehicle slows to LAND_SPD_MS. Value is meters.
 LAND_REPOSITION,1
-LAND_SPEED,40  # The descent speed for the final stage of landing in cm/s
-LAND_SPEED_HIGH,0  # The descent speed for the first stage of landing in cm/s. If this is zero then WPNAV_SPEED_DN is used
+LAND_SPD_HIGH_MS,0  # The descent speed for the first stage of landing in m/s. If this is zero then WP_SPD_DN is used
+LAND_SPD_MS,0.4  # The descent speed for the final stage of landing in m/s
 LGR_ENABLE,0
 LOG_BACKEND_TYPE,1
 LOG_BITMASK,2539519  # 0:Fast Attitude, 1:Medium Attitude, 2:GPS,3:System Performance,4:Control Tuning,5:Navigation Tuning,6:RC input,7:IMU,8:Mission Commands,9:Battery Monitor,10:RC Output, 11:Optical Flow, 12:PID,13:Compass,14:Camera,15:Motors,16:Fast IMU,19:Fast Harmonic Notch Logging
 LOG_DARM_RATEMAX,0
 LOG_DISARMED,0  # was only needed for wind speed estimation
-LOG_FILE_BUFSIZE,200
+LOG_FILE_BUFSIZE,172
 LOG_FILE_DSRMROT,1  # One .bin log file per flight, not per battery/reboot
 LOG_FILE_MB_FREE,500
 LOG_FILE_RATEMAX,0
 LOG_FILE_TIMEOUT,5
 LOG_MAV_BUFSIZE,8
-LOG_MAV_RATEMAX,0
+LOG_MAV_RATEMAX,10
 LOG_MAX_FILES,500
 LOG_REPLAY,0  # was only needed for wind speed estimation
-LOIT_ACC_MAX,420  # Loiter correction accel (file 16=420; AMC standard 500)
+LOIT_ACC_MAX_M,5  # Loiter correction accel (also set in file 16)
 LOIT_ANG_MAX,0
-LOIT_BRK_ACCEL,225  # Loiter braking accel (file 16=225; moderate)
+LOIT_BRK_ACC_M,2.5  # Loiter braking accel (also set in file 16)
 LOIT_BRK_DELAY,0.1  # Default value is 1. Loiter brake start delay (in seconds), make the drone break faster when releasing the sticks.
-LOIT_BRK_JERK,500
-LOIT_SPEED,1250
-MAGH_ALT_DELTA,10  # Height difference between the highest and lowest point of the eight
-MAGH_B,1.2  # Geometric factor for the width of the eight
-MAGH_CMD,117  # Script_Time command value for identification of the script
-MAGH_COUNT,6  # Number of times the drone repeats the eight
-MAGH_LOG_ENABLE,1  # Activates the logging of the MAGH.Active message
-MAGH_MIN_SPEED,2.5  # Starting speed for the mission; slowly adjusts to the general speed in auto-missions
-MAGH_NUM_WP,18  # Number of waypoints from which the eight is built
-MAGH_USE_LOITER,1  # Sets a Loiter_unlimited command at the beginning of the mission to check the generated waypoints
+LOIT_BRK_JRK_M,5
+LOIT_OPTIONS,1
+LOIT_SPEED_MS,12.5
+MAV_GCS_SYSID,255
+MAV_GCS_SYSID_HI,0
+MAV_OPTIONS,0
+MAV_SYSID,1
+MAV_TELEM_DELAY,0
+MAV1_ADSB,0
+MAV1_EXT_STAT,0  # Extended status stream rate in hertz.
+MAV1_EXTRA1,0  # MAVLink Stream rate of ATTITUDE, SIMSTATE (SIM only), AHRS2 and PID_TUNING
+MAV1_EXTRA2,0  # MAVLink Stream rate of VFR_HUD
+MAV1_EXTRA3,0  # MAVLink Stream rate of AHRS, SYSTEM_TIME, WIND, RANGEFINDER, DISTANCE_SENSOR, TERRAIN_REQUEST, BATTERY_STATUS, GIMBAL_DEVICE_ATTITUDE_STATUS, OPTICAL_FLOW, MAG_CAL_REPORT, MAG_CAL_PROGRESS, EKF_STATUS_REPORT, VIBRATION, RPM, ESC TELEMETRY,GENERATOR_STATUS, and WINCH_STATUS
+MAV1_OPTIONS,0
+MAV1_PARAMS,0
+MAV1_POSITION,0  # MAVLink Stream rate of GLOBAL_POSITION_INT and LOCAL_POSITION_NED
+MAV1_RAW_CTRL,0
+MAV1_RAW_SENS,0  # MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, and SCALED_PRESSURE3
+MAV1_RC_CHAN,0  # MAVLink Stream rate of SERVO_OUTPUT_RAW and RC_CHANNELS
+MAV2_ADSB,0
+MAV2_EXT_STAT,0
+MAV2_EXTRA1,0  # MAVLink Stream rate of ATTITUDE, SIMSTATE (SIM only), AHRS2 and PID_TUNING
+MAV2_EXTRA2,0  # MAVLink Stream rate of VFR_HUD
+MAV2_EXTRA3,0  # MAVLink Stream rate of AHRS, SYSTEM_TIME, WIND, RANGEFINDER, DISTANCE_SENSOR, TERRAIN_REQUEST, BATTERY_STATUS, GIMBAL_DEVICE_ATTITUDE_STATUS, OPTICAL_FLOW, MAG_CAL_REPORT, MAG_CAL_PROGRESS, EKF_STATUS_REPORT, VIBRATION, RPM, ESC TELEMETRY,GENERATOR_STATUS, and WINCH_STATUS
+MAV2_OPTIONS,0
+MAV2_PARAMS,0
+MAV2_POSITION,0  # MAVLink Stream rate of GLOBAL_POSITION_INT and LOCAL_POSITION_NED
+MAV2_RAW_CTRL,0
+MAV2_RAW_SENS,0  # MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, and SCALED_PRESSURE3
+MAV2_RC_CHAN,0  # MAVLink Stream rate of SERVO_OUTPUT_RAW and RC_CHANNELS
+MAV3_ADSB,0
+MAV3_EXT_STAT,0
+MAV3_EXTRA1,0
+MAV3_EXTRA2,0
+MAV3_EXTRA3,0
+MAV3_OPTIONS,0
+MAV3_PARAMS,0
+MAV3_POSITION,0
+MAV3_RAW_CTRL,0
+MAV3_RAW_SENS,0
+MAV3_RC_CHAN,0
+MAV4_ADSB,0
+MAV4_EXT_STAT,0
+MAV4_EXTRA1,0
+MAV4_EXTRA2,0
+MAV4_EXTRA3,0
+MAV4_OPTIONS,2  # Dont forward mavlink to/from. Replaces SERIAL4_OPTIONS bit 10 in 4.7. NOTE: ArduPilot allocates MAVn sequentially over MAVLink-protocol ports (SERIAL0=MAV1, SERIAL1=MAV2, SERIAL4=MAV3, SERIAL8=MAV4); if Lidar/Flow traffic is still forwarded, try MAV3_OPTIONS instead.
+MAV4_PARAMS,0
+MAV4_POSITION,0
+MAV4_RAW_CTRL,0
+MAV4_RAW_SENS,0
+MAV4_RC_CHAN,0
 MIS_OPTIONS,0
 MIS_RESTART,0
-MIS_TOTAL,0
 MNT1_TYPE,0
 MNT2_TYPE,0
 MOT_BAT_CURR_MAX,0
 MOT_BAT_CURR_TC,5
 MOT_BAT_IDX,0
 MOT_BAT_VOLT_MAX,25.200001  # To correctly scale the PID gains. Voltage of a healthy, fully charged battery immediately after takeoff. Read from a flight log
-MOT_BAT_VOLT_MIN,19.799999  # Battery voltage minimum compensation voltage. Set to 3.3 * cell count.
+MOT_BAT_VOLT_MIN,21.299999  # Battery voltage minimum compensation voltage. Set to 3.3 * cell count.
 MOT_BOOST_SCALE,0
-MOT_HOVER_LEARN,1  # The vehicle TOW weight does not change, so no need to save it
+MOT_HOVER_LEARN,2  # The vehicle TOW weight does not change, so no need to save it
+MOT_IDLE_SEC,0
 MOT_OPTIONS,0
 MOT_PWM_MAX,2000  # Digital ESC protocol maximum is per definition 2000
 MOT_PWM_MIN,1000  # Digital ESC protocol minimum is per definition 1000
@@ -521,7 +566,7 @@ MOT_SPIN_MIN,0.055  # Point at which the thrust starts expressed as a number fro
 MOT_SPOOL_TIM_DN,0
 MOT_SPOOL_TIME,0.5
 MOT_THST_EXPO,0.5  # Motor thrust curve exponent (0.0 for linear to 1.0 for second order curve)
-MOT_THST_HOVER,0.14406  # Hover learn will improve this initial guess
+MOT_THST_HOVER,0.175986  # Hover learn will improve this initial guess
 MOT_YAW_HEADROOM,200
 MSP_OPTIONS,0
 MSP_OSD_NCELLS,0
@@ -770,14 +815,14 @@ OSD4_LINK_Q_Y,1
 OSD4_TXT_RES,0
 OSD5_ENABLE,0
 OSD6_ENABLE,0
-PHLD_BRAKE_ANGLE,3000
-PHLD_BRAKE_RATE,8
-PILOT_ACCEL_Z,250
-PILOT_SPEED_DN,0
-PILOT_SPEED_UP,250
+PHLD_BRK_ANGLE,30
+PHLD_BRK_RATE,8
+PILOT_ACC_Z,2.5
+PILOT_SPD_DN,0
+PILOT_SPD_UP,2.5
 PILOT_THR_BHV,0
 PILOT_THR_FILT,0
-PILOT_TKOFF_ALT,0  # Altitude that altitude control modes will climb to when a takeoff is triggered with the throttle stick. Leave at 0 for default. Set to 100 to climb to 1m on take-off. Value in centimeters.
+PILOT_TKO_ALT_M,0  # Altitude that altitude control modes will climb to when a takeoff is triggered with the throttle stick. Leave at 0 for default. Set to 1 to climb to 1m on take-off. Value in meters.
 PILOT_Y_EXPO,0
 PILOT_Y_RATE,202.5
 PILOT_Y_RATE_TC,0
@@ -795,38 +840,38 @@ PRX2_TYPE,0
 PRX3_TYPE,0
 PRX4_TYPE,0
 PRX5_TYPE,0
-PSC_ACCZ_D,0
-PSC_ACCZ_D_FF,0
-PSC_ACCZ_FF,0
-PSC_ACCZ_FLTD,0
-PSC_ACCZ_FLTE,20
-PSC_ACCZ_FLTT,0
-PSC_ACCZ_I,0.30546  # Use 2 * MOT_THST_HOVER assuming MOT_THST_HOVER has been correctly learned
-PSC_ACCZ_IMAX,800
-PSC_ACCZ_NEF,0
-PSC_ACCZ_NTF,0
-PSC_ACCZ_P,0.15273  # Use MOT_THST_HOVER assuming MOT_THST_HOVER has been correctly learned
-PSC_ACCZ_PDMX,0
-PSC_ACCZ_SMAX,0
 PSC_ANGLE_MAX,0
-PSC_JERK_XY,5
-PSC_JERK_Z,5
-PSC_POSXY_P,1
-PSC_POSZ_P,1
-PSC_VELXY_D,0.25
-PSC_VELXY_FF,0
-PSC_VELXY_FLTD,5
-PSC_VELXY_FLTE,5
-PSC_VELXY_I,1
-PSC_VELXY_IMAX,1000
-PSC_VELXY_P,2
-PSC_VELZ_D,0
-PSC_VELZ_FF,0
-PSC_VELZ_FLTD,5
-PSC_VELZ_FLTE,5
-PSC_VELZ_I,0
-PSC_VELZ_IMAX,1000
-PSC_VELZ_P,5
+PSC_D_ACC_D,0
+PSC_D_ACC_D_FF,0
+PSC_D_ACC_FF,0
+PSC_D_ACC_FLTD,0
+PSC_D_ACC_FLTE,20
+PSC_D_ACC_FLTT,0
+PSC_D_ACC_I,0.1  # Use 0.2 * MOT_THST_HOVER assuming MOT_THST_HOVER has been correctly learned
+PSC_D_ACC_IMAX,0.8
+PSC_D_ACC_NEF,0
+PSC_D_ACC_NTF,0
+PSC_D_ACC_P,0.05  # Use 0.1 * MOT_THST_HOVER assuming MOT_THST_HOVER has been correctly learned
+PSC_D_ACC_PDMX,0
+PSC_D_ACC_SMAX,0
+PSC_D_JERK,5
+PSC_D_POS_P,1
+PSC_D_VEL_D,0
+PSC_D_VEL_FF,0
+PSC_D_VEL_FLTD,5
+PSC_D_VEL_FLTE,5
+PSC_D_VEL_I,0
+PSC_D_VEL_IMAX,10
+PSC_D_VEL_P,5
+PSC_NE_JERK,5
+PSC_NE_POS_P,1
+PSC_NE_VEL_D,0.25
+PSC_NE_VEL_FF,0
+PSC_NE_VEL_FLTD,5
+PSC_NE_VEL_FLTE,5
+PSC_NE_VEL_I,1
+PSC_NE_VEL_IMAX,10
+PSC_NE_VEL_P,2
 QUIK_AUTO_FILTER,1
 QUIK_AUTO_SAVE,0
 QUIK_AXES,7
@@ -942,7 +987,7 @@ RC8_TRIM,999
 RC9_DZ,0
 RC9_MAX,2000
 RC9_MIN,999
-RC9_OPTION,0  # Do nothing. Function assigned to rc channel 9. For example, we could pick things like "Motor Emergency Stop", "Lost rover Sound", etc
+RC9_OPTION,171  # Do nothing. Function assigned to rc channel 9. For example, we could pick things like "Motor Emergency Stop", "Lost rover Sound", etc
 RC9_REVERSED,0
 RC9_TRIM,999
 RCMAP_PITCH,3
@@ -958,9 +1003,9 @@ RELAY6_FUNCTION,0
 RNGFND_FILT,0.5
 RNGFND1_ADDR,0
 RNGFND1_FUNCTION,0
-RNGFND1_GNDCLEAR,5  # Optional - This parameter sets the expected range measurement(in cm) that the range finder should return when the vehicle is on the ground.
-RNGFND1_MAX_CM,600  # Maximum distance in centimeters that rangefinder can reliably read.
-RNGFND1_MIN_CM,2  # Minimum distance in centimeters that rangefinder can reliably read.
+RNGFND1_GNDCLR,0.05  # Optional - This parameter sets the expected range measurement(in m) that the range finder should return when the vehicle is on the ground.
+RNGFND1_MAX,6  # Maximum distance in meters that rangefinder can reliably read.
+RNGFND1_MIN,0.02  # Minimum distance in meters that rangefinder can reliably read.
 RNGFND1_OFFSET,0
 RNGFND1_ORIENT,25
 RNGFND1_PIN,-1
@@ -990,14 +1035,14 @@ RSSI_CHANNEL,0
 RSSI_PIN_HIGH,5
 RSSI_PIN_LOW,0
 RSSI_TYPE,3  # Indicate RSSI is provided by the receiver protocol.
-RTL_ALT,1500  # The minimum alt above home the vehicle will climb to before returning. If the vehicle is flying higher than this value it will return at its current altitude. Value is in Centimeters.
-RTL_ALT_FINAL,0
+RTL_ALT_FINAL_M,0
+RTL_ALT_M,15  # The minimum alt above home the vehicle will climb to before returning. If the vehicle is flying higher than this value it will return at its current altitude. Value is in Meters.
 RTL_ALT_TYPE,0
-RTL_CLIMB_MIN,0
+RTL_CLIMB_MIN_M,0
 RTL_CONE_SLOPE,3
 RTL_LOIT_TIME,5000  # Time (in milliseconds) to loiter above home before beginning final descent. Value is in milliseconds.
 RTL_OPTIONS,0
-RTL_SPEED,0
+RTL_SPEED_MS,0
 SCHED_DEBUG,0
 SCHED_LOOP_RATE,400  # Rate of the main loop in hertz. Keep default.
 SCHED_OPTIONS,0
@@ -1030,7 +1075,7 @@ SERIAL3_BAUD,230
 SERIAL3_OPTIONS,0
 SERIAL3_PROTOCOL,5  # Treat the data coming from UART3 as a GPS protocol.
 SERIAL4_BAUD,115  # The baud rate used for Serial4. 115200 baud.
-SERIAL4_OPTIONS,1024  # Dont forward mavlink to/from for 4.6.3
+SERIAL4_OPTIONS,0  # Bit 10 removed in 4.7 - moved to MAVn_OPTIONS bit 1
 SERIAL4_PROTOCOL,1  # What protocol Serial4 port should be used for. Lidar and Flow.
 SERIAL5_BAUD,57
 SERIAL5_OPTIONS,0
@@ -1046,7 +1091,7 @@ SERIAL8_OPTIONS,0
 SERIAL8_PROTOCOL,2
 SERVO_32_ENABLE,0
 SERVO_BLH_3DMASK,0
-SERVO_BLH_AUTO,0
+SERVO_BLH_AUTO,0  # Copied from the connected flight controller
 SERVO_BLH_BDMASK,15  # Mask of channels which support bi-directional dshot telemetry.
 SERVO_BLH_DEBUG,0
 SERVO_BLH_MASK,0
@@ -1058,18 +1103,14 @@ SERVO_BLH_TEST,0
 SERVO_BLH_TMOUT,0
 SERVO_BLH_TRATE,10
 SERVO_DSHOT_ESC,4  # BLHeli_S/BlueJay EDT
-SERVO_DSHOT_RATE,0
+SERVO_DSHOT_RATE,0  # Copied from the connected flight controller
 SERVO_FTW_MASK,0
 SERVO_FTW_POLES,14
 SERVO_FTW_RVMASK,0
 SERVO_GPIO_MASK,0
 SERVO_RATE,50
 SERVO_RC_FS_MSK,0
-SERVO_ROB_POSMAX,4095
-SERVO_ROB_POSMIN,0
 SERVO_SBUS_RATE,50
-SERVO_VOLZ_MASK,0
-SERVO_VOLZ_RANGE,200
 SERVO1_FUNCTION,34  # Left Motor
 SERVO1_MAX,2000
 SERVO1_MIN,1000
@@ -1153,92 +1194,16 @@ SERVO9_TRIM,1500
 SID_AXIS,0  # No more system identification chip injections
 SIMPLE,0
 SPRAY_ENABLE,0
-SR0_ADSB,0
-SR0_EXT_STAT,0  # Extended status stream rate in hertz.
-SR0_EXTRA1,0  # MAVLink Stream rate of ATTITUDE, SIMSTATE (SIM only), AHRS2 and PID_TUNING
-SR0_EXTRA2,0  # MAVLink Stream rate of VFR_HUD
-SR0_EXTRA3,0  # MAVLink Stream rate of AHRS, SYSTEM_TIME, WIND, RANGEFINDER, DISTANCE_SENSOR, TERRAIN_REQUEST, BATTERY_STATUS, GIMBAL_DEVICE_ATTITUDE_STATUS, OPTICAL_FLOW, MAG_CAL_REPORT, MAG_CAL_PROGRESS, EKF_STATUS_REPORT, VIBRATION, RPM, ESC TELEMETRY,GENERATOR_STATUS, and WINCH_STATUS
-SR0_PARAMS,0
-SR0_POSITION,0  # MAVLink Stream rate of GLOBAL_POSITION_INT and LOCAL_POSITION_NED
-SR0_RAW_CTRL,0
-SR0_RAW_SENS,0  # MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, and SCALED_PRESSURE3
-SR0_RC_CHAN,0  # MAVLink Stream rate of SERVO_OUTPUT_RAW and RC_CHANNELS
-SR1_ADSB,0
-SR1_EXT_STAT,0
-SR1_EXTRA1,0  # MAVLink Stream rate of ATTITUDE, SIMSTATE (SIM only), AHRS2 and PID_TUNING
-SR1_EXTRA2,0  # MAVLink Stream rate of VFR_HUD
-SR1_EXTRA3,0  # MAVLink Stream rate of AHRS, SYSTEM_TIME, WIND, RANGEFINDER, DISTANCE_SENSOR, TERRAIN_REQUEST, BATTERY_STATUS, GIMBAL_DEVICE_ATTITUDE_STATUS, OPTICAL_FLOW, MAG_CAL_REPORT, MAG_CAL_PROGRESS, EKF_STATUS_REPORT, VIBRATION, RPM, ESC TELEMETRY,GENERATOR_STATUS, and WINCH_STATUS
-SR1_PARAMS,0
-SR1_POSITION,0  # MAVLink Stream rate of GLOBAL_POSITION_INT and LOCAL_POSITION_NED
-SR1_RAW_CTRL,0
-SR1_RAW_SENS,0  # MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, and SCALED_PRESSURE3
-SR1_RC_CHAN,0  # MAVLink Stream rate of SERVO_OUTPUT_RAW and RC_CHANNELS
-SR2_ADSB,0
-SR2_EXT_STAT,0
-SR2_EXTRA1,0
-SR2_EXTRA2,0
-SR2_EXTRA3,0
-SR2_PARAMS,0
-SR2_POSITION,0
-SR2_RAW_CTRL,0
-SR2_RAW_SENS,0
-SR2_RC_CHAN,0
-SR3_ADSB,0
-SR3_EXT_STAT,0
-SR3_EXTRA1,0
-SR3_EXTRA2,0
-SR3_EXTRA3,0
-SR3_PARAMS,0
-SR3_POSITION,0
-SR3_RAW_CTRL,0
-SR3_RAW_SENS,0
-SR3_RC_CHAN,0
-SR4_ADSB,0
-SR4_EXT_STAT,0
-SR4_EXTRA1,0
-SR4_EXTRA2,0
-SR4_EXTRA3,0
-SR4_PARAMS,0
-SR4_POSITION,0
-SR4_RAW_CTRL,0
-SR4_RAW_SENS,0
-SR4_RC_CHAN,0
-SR5_ADSB,0
-SR5_EXT_STAT,0
-SR5_EXTRA1,0
-SR5_EXTRA2,0
-SR5_EXTRA3,0
-SR5_PARAMS,0
-SR5_POSITION,0
-SR5_RAW_CTRL,0
-SR5_RAW_SENS,0
-SR5_RC_CHAN,0
-SR6_ADSB,0
-SR6_EXT_STAT,0
-SR6_EXTRA1,0
-SR6_EXTRA2,0
-SR6_EXTRA3,0
-SR6_PARAMS,0
-SR6_POSITION,0
-SR6_RAW_CTRL,0
-SR6_RAW_SENS,0
-SR6_RC_CHAN,0
 SRTL_ACCURACY,2
 SRTL_OPTIONS,0
 SRTL_POINTS,300
+STAT_DISTFLWN,0
+STAT_FLTCNT,0
 STAT_RESET,1
 SUPER_SIMPLE,0
 SURFTRAK_MODE,1
 SURFTRAK_TC,1
-SYSID_ENFORCE,0
-SYSID_MYGCS,255
-SYSID_THISMAV,1
 TCAL_ENABLED,0
-TELEM_DELAY,0
-TEMP_LOG,0
-TEMP1_TYPE,0
-TEMP2_TYPE,0
-TEMP3_TYPE,0
 TERRAIN_CACHE_SZ,12
 TERRAIN_ENABLE,1
 TERRAIN_MARGIN,0.05
@@ -1246,6 +1211,8 @@ TERRAIN_OFS_MAX,30
 TERRAIN_OPTIONS,0
 TERRAIN_SPACING,100
 THR_DZ,100
+THROW_ALT_ACSND,3
+THROW_ALT_DCSND,1
 THROW_ALT_MAX,0
 THROW_ALT_MIN,0
 THROW_MOT_START,0
@@ -1258,6 +1225,9 @@ TKOFF_THR_MAX,0.9
 TUNE,0
 TUNE_MAX,0
 TUNE_MIN,0
+TUNE2,0
+TUNE2_MAX,0
+TUNE2_MIN,0
 VISO_TYPE,0
 VTX_BAND,4  # Race Band
 VTX_CHANNEL,7  # Channel 8.
@@ -1265,18 +1235,17 @@ VTX_ENABLE,1  # Enable VTX support. Reboot flight controller after setting.
 VTX_MAX_POWER,800
 VTX_OPTIONS,10  # Pitmode until armed and Unlocked options.
 VTX_POWER,100  # Change from 25 to 100mw.
-WINCH_TYPE,0
+WP_ACC,1.25  # Mission horizontal accel (also set in file 16)
+WP_ACC_CNR,0
+WP_ACC_Z,0.75  # Defines the vertical acceleration in m/s/s used during missions.
+WP_JERK,1
 WP_NAVALT_MIN,0
+WP_RADIUS_M,2
+WP_RFND_USE,1
+WP_SPD,4.5  # Mission speed (also set in file 16)
+WP_SPD_DN,1  # Mission descent speed (also set in file 16)
+WP_SPD_UP,1.5  # Mission climb speed (also set in file 16)
+WP_TER_MARGIN,10
 WP_YAW_BEHAVIOR,2
-WPNAV_ACCEL,125  # Mission horizontal accel (file 16=125; 2 m/s/s)
-WPNAV_ACCEL_C,0
-WPNAV_ACCEL_Z,75  # Defines the vertical acceleration in cm/s/s used during missions.
-WPNAV_JERK,1
-WPNAV_RADIUS,200
-WPNAV_RFND_USE,1
-WPNAV_SPEED,450  # Mission speed (file 16=450; 5 m/s)
-WPNAV_SPEED_DN,100  # Mission descent speed (file 16=100; 1.5 m/s)
-WPNAV_SPEED_UP,150  # Mission climb speed (file 16=150; 2 m/s)
-WPNAV_TER_MARGIN,10
 WVANE_ENABLE,0
 ZIGZ_AUTO_ENABLE,0

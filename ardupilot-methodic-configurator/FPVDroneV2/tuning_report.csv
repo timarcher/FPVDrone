@@ -1,7 +1,7 @@
 param,00_default.param,13_initial_atc.param,23_optional_pid_adjustment.param,30_quick_tune_results.param,36_autotune_roll_results.param,38_autotune_pitch_results.param,40_autotune_yaw_results.param,42_autotune_yawd_results.param,44_autotune_roll_pitch_retune_results.param
-ATC_ACCEL_P_MAX,110000.0,187100.0,,,,343785.90625,,,338304.5
-ATC_ACCEL_R_MAX,110000.0,187100.0,,,526010.3125,,,,495016.8125
-ATC_ACCEL_Y_MAX,27000.0,32800.0,,,,,74877.898438,77811.109375,
+ATC_ACCEL_P_MAX,,,,,,,,,
+ATC_ACCEL_R_MAX,,,,,,,,,
+ATC_ACCEL_Y_MAX,,,,,,,,,
 ATC_ANG_PIT_P,4.5,,,,,30.871704,,,29.173761
 ATC_ANG_RLL_P,4.5,,,,35.631699,,,,32.068527
 ATC_ANG_YAW_P,4.5,5.5,,,,,13.560329,15.576117,
